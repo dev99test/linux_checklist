@@ -7,6 +7,8 @@ import (
 	"linux_checklist/internal/model"
 )
 
+var utf8BOM = []byte{0xEF, 0xBB, 0xBF}
+
 func WriteCSV(path string, results []model.Result) error {
 	file, err := os.Create(path)
 	if err != nil {
@@ -14,7 +16,12 @@ func WriteCSV(path string, results []model.Result) error {
 	}
 	defer file.Close()
 
+	if _, err := file.Write(utf8BOM); err != nil {
+		return err
+	}
+
 	writer := csv.NewWriter(file)
+	writer.UseCRLF = true
 	if err := writer.Write([]string{"code", "title", "status", "evidence", "recommendation", "source"}); err != nil {
 		return err
 	}
