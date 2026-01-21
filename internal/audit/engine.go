@@ -1,6 +1,6 @@
 package audit
 
-import "linux_checklist/internal/checks"
+import "linux_checklist/internal/model"
 
 type Summary struct {
 	Pass   int
@@ -10,32 +10,32 @@ type Summary struct {
 }
 
 type Report struct {
-	Results []Result
+	Results []model.Result
 	Summary Summary
 }
 
-type Check interface {
-	Code() string
-	Title() string
-	Scan(ctx Context) Result
-	Fix(ctx Context) FixResult
+type Engine struct {
+	checks []model.Check
 }
 
-func Run(ctx Context) Report {
-	registered := checks.Registry()
-	results := make([]Result, 0, len(registered))
+func New(checks []model.Check) *Engine {
+	return &Engine{checks: checks}
+}
+
+func (e *Engine) Run(ctx model.Context) Report {
+	results := make([]model.Result, 0, len(e.checks))
 	summary := Summary{}
-	for _, check := range registered {
+	for _, check := range e.checks {
 		result := check.Scan(ctx)
 		results = append(results, result)
 		switch result.Status {
-		case StatusPass:
+		case model.StatusPass:
 			summary.Pass++
-		case StatusFail:
+		case model.StatusFail:
 			summary.Fail++
-		case StatusManual:
+		case model.StatusManual:
 			summary.Manual++
-		case StatusNA:
+		case model.StatusNA:
 			summary.NA++
 		}
 		if ctx.Apply {

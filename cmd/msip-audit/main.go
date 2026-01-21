@@ -6,6 +6,8 @@ import (
 	"os"
 
 	"linux_checklist/internal/audit"
+	"linux_checklist/internal/checks"
+	"linux_checklist/internal/model"
 	"linux_checklist/internal/report"
 )
 
@@ -15,8 +17,9 @@ func main() {
 	csvPath := flag.String("csv", "report.csv", "path to CSV report")
 	flag.Parse()
 
-	ctx := audit.NewContext(*apply)
-	reportData := audit.Run(ctx)
+	ctx := model.Context{Apply: *apply}
+	engine := audit.New(checks.Registry())
+	reportData := engine.Run(ctx)
 
 	if err := report.WriteJSONL(*jsonlPath, reportData.Results); err != nil {
 		fmt.Fprintf(os.Stderr, "failed to write JSONL: %v\n", err)

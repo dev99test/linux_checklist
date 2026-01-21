@@ -1,9 +1,9 @@
 package checks
 
-import "linux_checklist/internal/audit"
+import "linux_checklist/internal/model"
 
-func Registry() []audit.Check {
-	return []audit.Check{
+func Registry() []model.Check {
+	return []model.Check{
 		NewU01(),
 		NewU02(),
 		NewU03(),

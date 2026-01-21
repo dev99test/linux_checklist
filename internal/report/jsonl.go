@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"os"
 
-	"linux_checklist/internal/audit"
+	"linux_checklist/internal/model"
 )
 
-func WriteJSONL(path string, results []audit.Result) error {
+func WriteJSONL(path string, results []model.Result) error {
 	file, err := os.Create(path)
 	if err != nil {
 		return err

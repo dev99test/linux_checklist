@@ -1,6 +1,6 @@
 package checks
 
-import "linux_checklist/internal/audit"
+import "linux_checklist/internal/model"
 
 type ManualCheck struct {
 	code           string
@@ -12,12 +12,12 @@ type ManualCheck struct {
 func (m ManualCheck) Code() string  { return m.code }
 func (m ManualCheck) Title() string { return m.title }
 
-func (m ManualCheck) Scan(ctx audit.Context) audit.Result {
-	return audit.NewResult(m.code, m.title, audit.StatusManual, m.evidence, m.recommendation)
+func (m ManualCheck) Scan(ctx model.Context) model.Result {
+	return model.NewResult(m.code, m.title, model.StatusManual, m.evidence, m.recommendation, "manual")
 }
 
-func (m ManualCheck) Fix(ctx audit.Context) audit.FixResult {
-	return audit.NoFix("manual check; no automated fix")
+func (m ManualCheck) Fix(ctx model.Context) model.FixResult {
+	return model.FixNotSupported(m.code, "manual check; no automated fix")
 }
 
 func newManualCheck(code, title, evidence, recommendation string) ManualCheck {
