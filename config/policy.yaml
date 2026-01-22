@@ -1,0 +1,15 @@
+version: "msip-2013"
+os: "ubuntu-22.04"
+password:
+  min_length: 8
+  max_days: 90
+  min_days: 1
+lockout:
+  deny: 5
+timeout:
+  tmout: 600
+file_permissions:
+  passwd: "0644"
+  shadow: "0640"
+  hosts: "0644"
+  services: "0644"
